@@ -1,0 +1,37 @@
+COMPARISON: Python vs C++ CVA/AAD systems
+
+=== Portfolio CVA — WWR column ($), Python vs C++ ===
+trade                 Python           C++   diff %
+T01_SwapPay          186,477       197,379    -5.5%
+T02_SwapRec           33,336        34,539    -3.5%
+T03_SwapPay          255,773       277,905    -8.0%
+T04_SwapRec           11,630        12,689    -8.3%
+T05_SwapPay          156,213       165,323    -5.5%
+T06_CallATM          137,269       140,177    -2.1%
+T07_CallOTM          225,380       230,435    -2.2%
+T08_PutOTM            16,564        18,485   -10.4%
+T09_CallITM          185,595       197,139    -5.9%
+T10_PutATM            36,661        39,258    -6.6%
+TOTAL              1,244,900     1,313,330    -5.2%
+
+=== Kink: AAD Delta (stable) ===
+  Python AAD Delta = 4,727.5
+  C++    AAD Delta = 4,992.6
+  Both FD sweeps explode at small h (the kink); both AAD lines are flat.
+
+=== Benchmark: AAD speedup over FD (x) ===
+ factors    Python       C++
+       1      2.7x      0.4x
+       2      5.3x      0.2x
+       5      5.4x      1.0x
+      10     17.0x      4.4x
+      20     46.2x      3.7x
+      50    119.5x      8.9x
+
+=== EE(t) peak — T01_SwapPay ===
+  Python peak EE = $3,245,445
+  C++    peak EE = $3,426,200  (diff -5.3%)
+
+=== EE(t) peak — T06_CallATM ===
+  Python peak EE = $2,835,856
+  C++    peak EE = $2,989,610  (diff -5.1%)

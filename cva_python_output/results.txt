@@ -1,0 +1,31 @@
+  kappa=1.396  theta=0.0278  eta=0.104  lambda0=0.0310
+  Feller 2*k*theta=0.078 >= eta^2=0.011: True
+  trade         kind            RWR        IND        WWR   xMult
+  T01_SwapPay   swap        137,637    160,903    186,477    1.16
+  T02_SwapRec   swap         46,867     39,818     33,336    0.84
+  T03_SwapPay   swap        190,468    221,601    255,773    1.15
+  T04_SwapRec   swap         17,161     14,255     11,630    0.82
+  T05_SwapPay   swap        115,078    134,617    156,213    1.16
+  T06_CallATM   option       98,853    117,183    137,269    1.17
+  T07_CallOTM   option      162,286    192,004    225,380    1.17
+  T08_PutOTM    option       25,200     20,628     16,564    0.80
+  T09_CallITM   option      141,684    162,723    185,595    1.14
+  T10_PutATM    option       50,805     43,442     36,661    0.84
+  TOTAL                     986,039  1,107,173  1,244,900   (+12.4%)
+  T01_SwapPay (swap): peak EE(t) = $3,245,445  at t=5.00y
+  T06_CallATM (option): peak EE(t) = $2,835,856  at t=4.00y
+  CVA = 184,558.12
+  sensitivity                        FD            AAD
+  dCVA/dS0 (Delta)             5,928.98       5,928.95
+  dCVA/dsigma (Vega)         498,275.92     498,276.30
+  dCVA/dlambda0              285,833.81     285,833.81
+  dCVA/drho                   52,656.27      52,656.27
+  max relative difference = 4.55e-06  (they match)
+  AAD Delta (stable)   = 4,727.5
+  FD Delta over h-sweep= [-41,024,769, 93,473,246]  <- wildly unstable
+  factors=  1   FD=    64.5 ms   AAD=    24.2 ms   speedup=  2.7x
+  factors=  2   FD=    81.2 ms   AAD=    15.5 ms   speedup=  5.3x
+  factors=  5   FD=   216.8 ms   AAD=    39.9 ms   speedup=  5.4x
+  factors= 10   FD=  1199.4 ms   AAD=    70.6 ms   speedup= 17.0x
+  factors= 20   FD=  2853.1 ms   AAD=    61.7 ms   speedup= 46.2x
+  factors= 50   FD=  7741.2 ms   AAD=    64.8 ms   speedup=119.5x
